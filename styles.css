@@ -1,0 +1,292 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #301c19;
+  background: #faeae3;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-height: 100svh;
+  margin: 0;
+  padding: 1rem;
+  display: grid;
+  place-items: center;
+}
+
+.timer-card {
+  --accent: #9e392a;
+  --tint: #f9e3db;
+  width: min(100%, 31rem);
+  padding: clamp(1.25rem, 6vw, 3rem);
+  border-radius: 2rem;
+  background: #fffaf7;
+  box-shadow: 0 1rem 3rem #54251a19;
+  text-align: center;
+}
+
+.timer-card[data-mode="break"] {
+  --accent: #216654;
+  --tint: #ddf0e9;
+}
+
+h1 { margin: 0 0 1.5rem; font-size: 1.5rem; }
+
+.mode {
+  display: inline-block;
+  margin: 0;
+  padding: .35rem 1rem;
+  border-radius: 1rem;
+  color: var(--accent);
+  background: var(--tint);
+  font-weight: 700;
+}
+
+.time {
+  margin: .5rem 0 1.4rem;
+  font-size: clamp(3rem, 16vw, 6rem);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.controls { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
+
+.companion-scene {
+  display: grid;
+  place-items: end center;
+  height: 7.25rem;
+  margin: -1rem 0 1rem;
+}
+
+.frog-scene, .sloth { display: none; position: relative; width: 8rem; height: 7rem; }
+.is-running[data-mode="focus"] .frog-scene,
+.frog-catch .frog-scene,
+.is-running[data-mode="break"] .sloth { display: block; }
+
+.frog-face {
+  position: absolute;
+  inset: 3.5rem .8rem 0;
+  border-radius: 52% 52% 46% 46%;
+  background: #79ad52;
+  box-shadow: inset 0 -.55rem #588939;
+}
+
+.frog-eye {
+  position: absolute;
+  z-index: 1;
+  top: 2.8rem;
+  left: 1.33rem;
+  width: 2rem;
+  height: 2rem;
+  border: .28rem solid #79ad52;
+  border-radius: 50%;
+  background: #fff8d7;
+}
+
+.frog-eye-right { left: auto; right: 1.33rem; }
+
+.frog-eye::after {
+  --flight-unit: .05rem;
+  content: "";
+  position: absolute;
+  top: .33rem;
+  left: .44rem;
+  width: .57rem;
+  height: .57rem;
+  border-radius: 50%;
+  background: #28351f;
+  animation: mosquito-flight 3s linear infinite;
+}
+
+.frog-mouth {
+  position: absolute;
+  z-index: 1;
+  top: 5.36rem;
+  left: calc(50% - .75rem);
+  width: 1.5rem;
+  height: .48rem;
+  border-bottom: .16rem solid #345829;
+  border-radius: 0 0 55% 55%;
+}
+
+.mosquito {
+  --flight-unit: 1rem;
+  position: absolute;
+  z-index: 3;
+  top: 1.13rem;
+  left: calc(50% - .125rem);
+  width: .25rem;
+  height: .56rem;
+  border-radius: 65%;
+  background: #40312b;
+  rotate: -18deg;
+  animation: mosquito-flight 3s linear infinite;
+}
+
+.mosquito::before, .mosquito::after {
+  content: "";
+  position: absolute;
+  top: .03rem;
+  width: .47rem;
+  height: .25rem;
+  border-radius: 65%;
+  background: #b8d5d3;
+}
+
+.mosquito::before { right: .13rem; transform: rotate(23deg); }
+.mosquito::after { left: .13rem; transform: rotate(-23deg); }
+
+.frog-tongue {
+  position: absolute;
+  z-index: 2;
+  bottom: 1.33rem;
+  left: calc(50% - .16rem);
+  width: .32rem;
+  height: 4.35rem;
+  border-radius: 1rem;
+  background: #e87781;
+  transform: scaleY(0);
+  transform-origin: center bottom;
+}
+
+.frog-catch .mosquito { animation: mosquito-caught .66s ease-in forwards; }
+.frog-catch .frog-tongue { animation: frog-snap .66s ease-in-out; }
+.frog-catch .frog-mouth { animation: frog-gulp .9s ease-in-out; }
+
+@keyframes mosquito-flight {
+  0%, 100% { transform: translate(calc(-2 * var(--flight-unit)), 0); }
+  17% { transform: translate(calc(-.7 * var(--flight-unit)), calc(-.66 * var(--flight-unit))); }
+  32% { transform: translate(calc(1.8 * var(--flight-unit)), calc(.74 * var(--flight-unit))); }
+  48% { transform: translate(calc(2.55 * var(--flight-unit)), calc(-.5 * var(--flight-unit))); }
+  68% { transform: translate(calc(.62 * var(--flight-unit)), calc(.25 * var(--flight-unit))); }
+  85% { transform: translate(calc(-2.65 * var(--flight-unit)), calc(-.6 * var(--flight-unit))); }
+}
+
+@keyframes mosquito-caught {
+  from { transform: var(--caught-from); }
+  42% { transform: translate(0, 0); opacity: 1; }
+  to { transform: translateY(4.2rem) scale(.18); opacity: 0; }
+}
+
+@keyframes frog-snap {
+  0%, 100% { transform: scaleY(0); }
+  42% { transform: scaleY(1); }
+}
+
+@keyframes frog-gulp {
+  22%, 70% { background: #345829; transform: scaleY(1.75); }
+}
+
+.sloth-body {
+  position: absolute;
+  inset: 3.5rem 1.5rem 0;
+  border-radius: 55% 55% 38% 38%;
+  background: #86614d;
+  box-shadow: inset 0 -.45rem #694536;
+}
+
+.sloth-arm {
+  position: absolute;
+  bottom: .8rem;
+  left: 1.58rem;
+  width: 1.16rem;
+  height: 3.35rem;
+  border-radius: 1rem;
+  background: linear-gradient(#e7cdb1 .46rem, #86614d .46rem);
+  transform-origin: 50% 89%;
+  animation: sloth-stretch 5s infinite ease-in-out;
+}
+
+.sloth-arm-right { left: auto; right: 1.58rem; animation-name: sloth-stretch-right; }
+.sloth-head {
+  position: absolute;
+  inset: 1.13rem 1.55rem 1.92rem;
+  border: .32rem solid #86614d;
+  border-radius: 48% 54% 49% 51%;
+  background: #ead2ad;
+  animation: sloth-lift 5s infinite ease-in-out;
+}
+
+.sloth-eye {
+  position: absolute;
+  top: 1.03rem;
+  left: .35rem;
+  width: 1.3rem;
+  height: .84rem;
+  border-radius: 50%;
+  background: #ac8268;
+  transform: rotate(-24deg);
+}
+
+.sloth-eye:nth-child(2) { left: auto; right: .35rem; transform: rotate(24deg); }
+.sloth-eye::after, .sloth-smile {
+  position: absolute;
+  width: .45rem;
+  height: .28rem;
+  border-bottom: .13rem solid #452a21;
+  border-radius: 0 0 50% 50%;
+}
+
+.sloth-eye::after { content: ""; top: .2rem; left: .43rem; }
+.sloth-smile { top: 1.92rem; left: calc(50% - .225rem); }
+
+@keyframes sloth-stretch {
+  0%, 100% { transform: rotate(-25deg); }
+  38%, 62% { transform: rotate(-64deg) scaleY(1.23); }
+}
+
+@keyframes sloth-stretch-right {
+  0%, 100% { transform: rotate(25deg); }
+  38%, 62% { transform: rotate(64deg) scaleY(1.23); }
+}
+
+@keyframes sloth-lift {
+  0%, 100% { transform: translateY(0); }
+  38%, 62% { transform: translateY(-.45rem) rotate(-6deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mosquito, .frog-eye::after, .frog-catch .frog-mouth,
+  .frog-catch .frog-tongue, .sloth-head, .sloth-arm { animation: none; }
+  .frog-catch .mosquito { animation: none; visibility: hidden; }
+  .sloth-arm-left { transform: rotate(-55deg); }
+  .sloth-arm-right { transform: rotate(55deg); }
+}
+
+button {
+  min-height: 3rem;
+  padding: .55rem 1.25rem;
+  border: 1px solid var(--accent);
+  border-radius: .75rem;
+  color: var(--accent);
+  background: transparent;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#toggle { min-width: 7rem; color: white; background: var(--accent); }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+#settings:not([hidden]) {
+  display: grid;
+  grid-template-columns: 1fr minmax(4rem, 6rem);
+  align-items: center;
+  gap: .75rem;
+  margin: 1.25rem auto 0;
+  max-width: 17rem;
+  text-align: left;
+}
+
+#settings input {
+  width: 100%;
+  padding: .55rem;
+  border: 1px solid var(--accent);
+  border-radius: .5rem;
+  font: inherit;
+}
+
+#settings button { grid-column: 1 / -1; }
+.status { min-height: 1.5em; margin: 1rem 0 0; }
